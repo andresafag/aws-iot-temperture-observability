@@ -1,0 +1,41 @@
+menu "Example Configuration"
+
+    config ESP_WIFI_SSID
+        string "WiFi SSID"
+        default "BRIGETH"
+        help
+            SSID (network name) for the example to connect to.
+
+    config ESP_WIFI_PASSWORD
+        string "WiFi Password"
+        default "12345678"
+        help
+            WiFi password (WPA or WPA2) for the example to use.
+
+    config AWS_IOT_ENDPOINT
+        string "AWS IoT Core endpoint hostname"
+        default "arn:aws:iot:us-east-1:688567305851:thing/iot-sensor-device"
+        help
+            Your AWS IoT Core ATS endpoint. Find it with:
+              aws iot describe-endpoint --endpoint-type iot:Data-ATS --query endpointAddress --output text
+
+    config AWS_IOT_THING_NAME
+        string "AWS IoT Thing name"
+        default "iot-sensor-device"
+        help
+            Must match the Thing name created by Terraform (iot_thing_name variable).
+
+    config AWS_IOT_TOPIC
+        string "MQTT publish topic"
+        default "iot-sensor-device/telemetry"
+        help
+            Topic to publish temperature/humidity readings. The IoT Policy allows
+            publish on <thing_name>/*, so keep this prefix consistent.
+
+    config AWS_IOT_PORT
+        int "AWS IoT Core MQTT port"
+        default 8883
+        help
+            AWS IoT Core accepts MQTTS on port 8883 (X.509 mutual TLS).
+
+endmenu

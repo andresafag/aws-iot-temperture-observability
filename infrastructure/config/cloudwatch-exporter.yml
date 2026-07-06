@@ -1,0 +1,186 @@
+# cloudwatch-exporter.yml
+# -----------------------------------------------------------------------
+# Configuration for the CloudWatch Exporter
+# (https://github.com/prometheus/cloudwatch_exporter)
+#
+# This file must be baked into the Docker image at /config/config.yml
+# The exporter is started with: --config.file=/config/config.yml
+#
+# The ECS task role must have:
+#   cloudwatch:GetMetricData
+#   cloudwatch:GetMetricStatistics
+#   cloudwatch:ListMetrics
+# -----------------------------------------------------------------------
+
+region: us-east-1          # overridden at runtime by AWS_REGION env var
+metrics_collection_interval: 60   # seconds between scrapes
+period_seconds: 300                # CloudWatch aggregation period (5 min)
+
+metrics:
+  # -----------------------------------------------------------------------
+  # AWS/IoT – Connection metrics
+  # -----------------------------------------------------------------------
+  - aws_namespace: AWS/IoT
+    aws_metric_name: Connect.Success
+    aws_statistics:
+      - Sum
+    aws_dimensions: []        # no dimensions – account-level aggregate
+    aws_period_seconds: 300
+
+  - aws_namespace: AWS/IoT
+    aws_metric_name: Connect.AuthError
+    aws_statistics:
+      - Sum
+    aws_dimensions: []
+    aws_period_seconds: 300
+
+  - aws_namespace: AWS/IoT
+    aws_metric_name: Connect.ClientError
+    aws_statistics:
+      - Sum
+    aws_dimensions: []
+    aws_period_seconds: 300
+
+  - aws_namespace: AWS/IoT
+    aws_metric_name: Connect.ServerError
+    aws_statistics:
+      - Sum
+    aws_dimensions: []
+    aws_period_seconds: 300
+
+  - aws_namespace: AWS/IoT
+    aws_metric_name: Connect.Throttle
+    aws_statistics:
+      - Sum
+    aws_dimensions: []
+    aws_period_seconds: 300
+
+  # -----------------------------------------------------------------------
+  # AWS/IoT – Publish metrics (messages inbound from devices)
+  # -----------------------------------------------------------------------
+  - aws_namespace: AWS/IoT
+    aws_metric_name: PublishIn.Success
+    aws_statistics:
+      - Sum
+    aws_dimensions: []
+    aws_period_seconds: 300
+
+  - aws_namespace: AWS/IoT
+    aws_metric_name: PublishIn.AuthError
+    aws_statistics:
+      - Sum
+    aws_dimensions: []
+    aws_period_seconds: 300
+
+  - aws_namespace: AWS/IoT
+    aws_metric_name: PublishIn.ClientError
+    aws_statistics:
+      - Sum
+    aws_dimensions: []
+    aws_period_seconds: 300
+
+  - aws_namespace: AWS/IoT
+    aws_metric_name: PublishIn.ServerError
+    aws_statistics:
+      - Sum
+    aws_dimensions: []
+    aws_period_seconds: 300
+
+  - aws_namespace: AWS/IoT
+    aws_metric_name: PublishIn.Throttle
+    aws_statistics:
+      - Sum
+    aws_dimensions: []
+    aws_period_seconds: 300
+
+  # -----------------------------------------------------------------------
+  # AWS/IoT – Publish metrics (messages outbound to devices via subscriptions)
+  # -----------------------------------------------------------------------
+  - aws_namespace: AWS/IoT
+    aws_metric_name: PublishOut.Success
+    aws_statistics:
+      - Sum
+    aws_dimensions: []
+    aws_period_seconds: 300
+
+  - aws_namespace: AWS/IoT
+    aws_metric_name: PublishOut.AuthError
+    aws_statistics:
+      - Sum
+    aws_dimensions: []
+    aws_period_seconds: 300
+
+  # -----------------------------------------------------------------------
+  # AWS/IoT – Subscribe metrics
+  # -----------------------------------------------------------------------
+  - aws_namespace: AWS/IoT
+    aws_metric_name: Subscribe.Success
+    aws_statistics:
+      - Sum
+    aws_dimensions: []
+    aws_period_seconds: 300
+
+  - aws_namespace: AWS/IoT
+    aws_metric_name: Subscribe.AuthError
+    aws_statistics:
+      - Sum
+    aws_dimensions: []
+    aws_period_seconds: 300
+
+  - aws_namespace: AWS/IoT
+    aws_metric_name: Subscribe.Throttle
+    aws_statistics:
+      - Sum
+    aws_dimensions: []
+    aws_period_seconds: 300
+
+  # -----------------------------------------------------------------------
+  # AWS/IoT – Unsubscribe metrics
+  # -----------------------------------------------------------------------
+  - aws_namespace: AWS/IoT
+    aws_metric_name: Unsubscribe.Success
+    aws_statistics:
+      - Sum
+    aws_dimensions: []
+    aws_period_seconds: 300
+
+  # -----------------------------------------------------------------------
+  # AWS/IoT – Rule execution metrics
+  # -----------------------------------------------------------------------
+  - aws_namespace: AWS/IoT
+    aws_metric_name: RuleExecution.Success
+    aws_statistics:
+      - Sum
+    aws_dimensions: []
+    aws_period_seconds: 300
+
+  - aws_namespace: AWS/IoT
+    aws_metric_name: RuleExecution.Failure
+    aws_statistics:
+      - Sum
+    aws_dimensions: []
+    aws_period_seconds: 300
+
+  - aws_namespace: AWS/IoT
+    aws_metric_name: RuleExecution.TopicMatch
+    aws_statistics:
+      - Sum
+    aws_dimensions: []
+    aws_period_seconds: 300
+
+  # -----------------------------------------------------------------------
+  # AWS/IoT – Bytes transferred
+  # -----------------------------------------------------------------------
+  - aws_namespace: AWS/IoT
+    aws_metric_name: PublishIn.Bytes
+    aws_statistics:
+      - Sum
+    aws_dimensions: []
+    aws_period_seconds: 300
+
+  - aws_namespace: AWS/IoT
+    aws_metric_name: PublishOut.Bytes
+    aws_statistics:
+      - Sum
+    aws_dimensions: []
+    aws_period_seconds: 300

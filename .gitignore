@@ -1,0 +1,63 @@
+# =============================================================================
+# ESP-IDF
+# =============================================================================
+build/
+managed_components/
+sdkconfig.old
+dependencies.lock~
+
+# Device certificates and private keys - NEVER commit these
+main/certs/device.key
+main/certs/device.crt
+main/certs/*.pem
+main/certs/*.key
+main/certs/*.crt
+
+# =============================================================================
+# Terraform
+# =============================================================================
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Sensitive variable files - use backend.hcl and TF_VAR_* env vars instead
+# infrastructure/terraform.tfvars  <- keep this one (no secrets in it)
+
+# Temp files created during operations
+infrastructure/config/container-defs.json
+infrastructure/config/ssm-params.json
+infrastructure/config/ecs-exec-policy.json
+
+# =============================================================================
+# IDE / Editor
+# =============================================================================
+.cproject
+.project
+.settings/
+.clangd
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# =============================================================================
+# OS
+# =============================================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =============================================================================
+# Misc
+# =============================================================================
+instructions.txt
+*.log

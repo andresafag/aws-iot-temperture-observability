@@ -1,0 +1,69 @@
+# prometheus.yml
+# -----------------------------------------------------------------------
+# Prometheus configuration for the ECS Fargate sidecar setup.
+#
+# This file must be baked into the Docker image at:
+#   /etc/prometheus/prometheus.yml
+#
+# Architecture:
+#   [CloudWatch Exporter :9106] <-- [Prometheus :9090]
+#   Both containers share the same network namespace (awsvpc task),
+#   so Prometheus can reach the exporter on localhost:9106.
+# -----------------------------------------------------------------------
+
+global:
+  scrape_interval:     60s   # match cloudwatch-exporter.yml collection interval
+  evaluation_interval: 60s
+  scrape_timeout:      30s
+
+  external_labels:
+    environment: "dev"
+    project:     "prometheus-iot"
+    region:      "us-east-1"   # update to match your deployment region
+
+# -----------------------------------------------------------------------
+# Alerting – optional, wire up to Alertmanager if needed
+# -----------------------------------------------------------------------
+# alerting:
+#   alertmanagers:
+#     - static_configs:
+#         - targets: []
+
+# -----------------------------------------------------------------------
+# Rules files – place custom alert/recording rules here
+# -----------------------------------------------------------------------
+rule_files:
+  - "/etc/prometheus/rules/*.yml"
+
+# -----------------------------------------------------------------------
+# Scrape configurations
+# -----------------------------------------------------------------------
+scrape_configs:
+
+  # -----------------------------------------------------------------------
+  # CloudWatch Exporter – AWS/IoT metrics
+  # Runs as a sidecar in the same ECS task; reachable on localhost:9106
+  # -----------------------------------------------------------------------
+  - job_name: "cloudwatch_exporter"
+    honor_labels: true
+    static_configs:
+      - targets:
+          - "localhost:9106"
+        labels:
+          namespace: "AWS/IoT"
+          aws_account: "YOUR_AWS_ACCOUNT_ID"   # replace or inject via env
+
+    # Relabel to strip the aws_ prefix for cleaner metric names (optional)
+    metric_relabel_configs:
+      - source_labels: [__name__]
+        regex: "aws_iot_(.*)"
+        target_label: __name__
+        replacement: "iot_${1}"
+
+  # -----------------------------------------------------------------------
+  # Prometheus self-scrape
+  # -----------------------------------------------------------------------
+  - job_name: "prometheus"
+    static_configs:
+      - targets:
+          - "localhost:9090"
